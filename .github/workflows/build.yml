@@ -21,10 +21,7 @@ jobs:
         run: go test -coverprofile coverage.out -covermode atomic ./...
 
       - name: Convert coverage to lcov
-        uses: jandelgado/gcov2lcov-action@e4612787670fc5b5f49026b8c29c5569921de1db # v1.2.0
-        with:
-          infile: coverage.out
-          outfile: coverage.lcov
+        run: go run github.com/jandelgado/gcov2lcov@v1.1.1 -infile coverage.out -outfile coverage.lcov
       - name: Coveralls
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
         with:
